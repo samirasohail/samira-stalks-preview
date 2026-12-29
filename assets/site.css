@@ -97,6 +97,15 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 .tag-list li { border-radius: 1rem; padding: .18rem .65rem; background: var(--mint); color: var(--green); font-size: .84rem; font-weight: 700; }
 .episode-sections { margin-block-start: 1.5rem; border-block: 1px solid var(--line); }
 .episode-sections nav { gap: 0 1rem; }
+.episode-player { position: sticky; inset-block-start: 0; z-index: 1; margin-block-start: 1.5rem; padding-block: .5rem; background: var(--paper); border-block: 1px solid var(--line); }
+.episode-player > div { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.episode-player audio { flex: 1 1 15rem; min-inline-size: 0; inline-size: 100%; max-inline-size: 45rem; block-size: 3.25rem; }
+.episode-player-status { color: var(--muted); font-size: .9rem; }
+.episode-player-status:empty { display: none; }
+.episode-with-player .episode-sections { margin-block-start: 0; border-block-start: 0; }
+.episode-with-player .episode-details section[id] { scroll-margin-block-start: 7.5rem; }
+.audio-time { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 700; }
+.chapter-list .audio-time { justify-self: start; }
 .episode-details { display: grid; gap: 1.7rem; max-inline-size: 46rem; padding-block: 2rem 3.5rem; }
 .episode-details h2 { font: 700 clamp(1.65rem, 4vw, 2.5rem)/1.1 Georgia, serif; letter-spacing: -.035em; margin-block-end: .65rem; }
 .episode-details li + li { margin-block-start: .45rem; }
@@ -105,7 +114,7 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 .chapter-list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .35rem; padding-block: .45rem; border-block-end: 1px solid var(--line); }
 .chapter-list time, .timestamp { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 700; }
 .transcript-intro { color: var(--muted); margin-block-end: 1.1rem; }
-#transcript { scroll-margin-block-start: 1rem; }
+:where(#transcript) { scroll-margin-block-start: 1rem; }
 .transcript-chapter { padding-block: 1rem; border-block-start: 1px solid var(--line); scroll-margin-block-start: 1rem; }
 .transcript-chapter h3 { font: 700 1.35rem/1.2 Georgia, serif; margin-block-end: .65rem; }
 .transcript-chapter p + p { margin-block-start: .8rem; }
