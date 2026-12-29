@@ -246,10 +246,62 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 @media (max-width: 28rem) { .blog-posts { grid-template-columns: 1fr; } }
 
 .banner-art { display: block; inline-size: 100%; block-size: auto; }
-.feature-banner { grid-template-columns: minmax(0, 1fr); }
-.feature-banner .feature-copy { padding: clamp(1rem, 2.5vw, 1.8rem); }
-.feature-banner .feature-copy h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); }
-.feature-banner .feature-copy p:not(.eyebrow) { max-inline-size: 65ch; }
-.feature-banner .feature-copy .button { margin-block-start: .85rem; }
 .episode-banner { margin-block-end: clamp(1.25rem, 4vw, 2.5rem); }
 .episode-grid-banner { grid-template-columns: minmax(0, 1fr); }
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.podcast-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ink);
+}
+
+.podcast-tiles a {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  place-items: center;
+  min-block-size: 100%;
+  aspect-ratio: 940 / 788;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+}
+
+.podcast-tiles img, .podcast-tiles a::after {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.podcast-tiles img { object-fit: contain; z-index: -2; }
+.podcast-tiles a::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .16), rgb(0 0 0 / .68) 48%, rgb(0 0 0 / .48) 72%, rgb(0 0 0 / .2));
+}
+.tile-copy { padding: clamp(1.1rem, 4vw, 3.5rem); }
+.tile-copy time { font-size: .77rem; font-style: italic; font-weight: 700; letter-spacing: .095em; text-transform: uppercase; }
+.tile-copy time::after { content: ""; display: block; inline-size: 1.5rem; margin: .7rem auto .85rem; border-block-start: 2px solid currentColor; }
+.tile-copy h2 { max-inline-size: 29ch; font-size: clamp(1.08rem, 2.05vw, 2rem); line-height: 1.24; letter-spacing: .035em; text-wrap: balance; }
+.podcast-tiles a:hover h2, .podcast-tiles a:focus-visible h2 { text-decoration: underline; text-underline-offset: .22em; }
+.podcast-tiles a:focus-visible { outline: .25rem solid var(--signal); outline-offset: -.35rem; }
+
+@media (max-width: 58rem) { .podcast-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) {
+  .podcast-tiles { grid-template-columns: 1fr; }
+  .tile-copy h2 { font-size: clamp(1.25rem, 5vw, 1.65rem); }
+}
