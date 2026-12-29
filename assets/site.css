@@ -88,6 +88,10 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 .starter-list h3 { margin-block: .3rem; font: 700 1.35rem/1.14 Georgia, serif; }
 .starter-list a:hover h3 { color: var(--green); text-decoration: underline; }
 .starter-list p:not(.eyebrow), .press-list p:not(.eyebrow) { font-size: .94rem; color: var(--muted); }
+.latest-episode { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 4vw, 3rem); border-block: 1px solid var(--line); padding-block: 1.3rem; }
+.latest-episode img { inline-size: 100%; object-fit: contain; }
+.latest-copy h2 { margin-block: .4rem .6rem; font: 700 clamp(1.7rem, 3.5vw, 2.7rem)/1.08 Georgia, serif; letter-spacing: -.035em; }
+.latest-copy p:not(.eyebrow) { max-inline-size: 48ch; color: var(--muted); margin-block-end: .7rem; }
 .section + .section { padding-block-start: 0; }
 .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1rem; }
 .tag-list li { border-radius: 1rem; padding: .18rem .65rem; background: var(--mint); color: var(--green); font-size: .84rem; font-weight: 700; }
@@ -114,4 +118,5 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 
 @media (max-width: 38rem) {
   .starter-list { grid-template-columns: 1fr; gap: .7rem; }
+  .latest-episode { grid-template-columns: 1fr; }
 }
