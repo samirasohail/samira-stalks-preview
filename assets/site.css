@@ -5,6 +5,7 @@
   --paper: #faf7ef;
   --green: #06594b;
   --mint: #d9f3e5;
+  --signal: #9bf4cb;
   --line: #b9c9bd;
   font: 100%/1.6 system-ui, sans-serif;
 }
@@ -22,8 +23,35 @@ h1, h2, h3, p, figure { margin: 0; }
 .skip-link:focus { translate: 0; }
 .site-header { border-block-start: .35rem solid #1bbc9b; border-block-end: 1px solid var(--line); }
 .header-inner, .footer-inner { min-block-size: 4.8rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.25rem; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
-.brand img { inline-size: 2.15rem; aspect-ratio: 1; background: #182524; border-radius: 50%; }
+.brand {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-block-end: .35rem;
+  color: var(--ink);
+  font: 900 1.3rem/1 system-ui, sans-serif;
+  letter-spacing: -.042em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand::before, .brand::after {
+  position: absolute;
+  inset-block-end: .35rem;
+  content: "";
+}
+
+.brand::before { inset-inline: 0 .24rem; block-size: 2px; background: currentColor; }
+.brand::after {
+  inset-inline-end: 0;
+  block-size: 0;
+  inline-size: 0;
+  border-block: .23rem solid transparent;
+  border-inline-start: .37rem solid currentColor;
+  translate: 0 calc(.23rem - 1px);
+}
+.brand:hover { color: var(--green); }
 nav { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; }
 nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-size: .9rem; font-weight: 650; }
 nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em; }
@@ -72,7 +100,7 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 @media (max-width: 38rem) {
   .wrap { inline-size: calc(100% - 2rem); }
   .header-inner { padding-block: .5rem; gap: 0 .75rem; }
-  .brand { font-size: 1rem; }
+  .brand { font-size: 1.15rem; }
   nav { gap: 0 .8rem; }
   nav a { font-size: .83rem; }
   .feature, .episode-grid { grid-template-columns: 1fr; }
@@ -97,28 +125,73 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 .tag-list li { border-radius: 1rem; padding: .18rem .65rem; background: var(--mint); color: var(--green); font-size: .84rem; font-weight: 700; }
 .episode-sections { margin-block-start: 1.5rem; border-block: 1px solid var(--line); }
 .episode-sections nav { gap: 0 1rem; }
-.episode-player { position: sticky; inset-block-start: 0; z-index: 1; margin-block-start: 1.5rem; padding-block: .5rem; background: var(--paper); border-block: 1px solid var(--line); }
-.episode-player > div { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
-.episode-player audio { flex: 1 1 15rem; min-inline-size: 0; inline-size: 100%; max-inline-size: 45rem; block-size: 3.25rem; }
-.episode-player-status { color: var(--muted); font-size: .9rem; }
+.episode-player {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  margin-block-start: 1.5rem;
+  padding: .65rem clamp(.75rem, 2vw, 1.15rem);
+  border-block-start: .25rem solid var(--signal);
+  border-radius: .35rem .35rem 0 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.episode-player > div { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; }
+.episode-player strong {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .77rem;
+  font-weight: 800;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.episode-player strong::before {
+  inline-size: .75rem;
+  block-size: .8rem;
+  background: var(--signal);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: "";
+}
+
+.episode-player audio { flex: 1 1 18rem; min-inline-size: 0; inline-size: 100%; block-size: 3.25rem; }
+.episode-player audio a { color: var(--signal); }
+.episode-player-status { padding-block-start: .25rem; color: var(--paper); font-size: .9rem; }
 .episode-player-status:empty { display: none; }
 .episode-with-player .episode-sections { margin-block-start: 0; border-block-start: 0; }
-.episode-with-player .episode-details section[id] { scroll-margin-block-start: 7.5rem; }
-.audio-time { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 700; }
-.chapter-list .audio-time { justify-self: start; }
+.episode-with-player .episode-details section[id] { scroll-margin-block-start: 8.5rem; }
+
+.audio-time {
+  display: inline-block;
+  padding: .06rem .4rem;
+  border-radius: .22rem;
+  background: var(--mint);
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.audio-time:hover { background: var(--signal); }
+.audio-time[aria-current="true"] {
+  background: var(--signal);
+  color: var(--ink);
+  box-shadow: inset 0 -2px var(--green);
+}
+.chapter-list .audio-time { justify-self: start; align-self: start; }
 .episode-details { display: grid; gap: 1.7rem; max-inline-size: 46rem; padding-block: 2rem 3.5rem; }
 .episode-details h2 { font: 700 clamp(1.65rem, 4vw, 2.5rem)/1.1 Georgia, serif; letter-spacing: -.035em; margin-block-end: .65rem; }
 .episode-details li + li { margin-block-start: .45rem; }
 .takeaways { margin: 0; padding-inline-start: 1.2rem; }
 .chapter-list { list-style: none; padding: 0; margin: .75rem 0 0; }
-.chapter-list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .35rem; padding-block: .45rem; border-block-end: 1px solid var(--line); }
-.chapter-list time, .timestamp { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 700; }
+.chapter-list li { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: .35rem; padding-block: .45rem; border-block-end: 1px solid var(--line); }
 .transcript-intro { color: var(--muted); margin-block-end: 1.1rem; }
 :where(#transcript) { scroll-margin-block-start: 1rem; }
 .transcript-chapter { padding-block: 1rem; border-block-start: 1px solid var(--line); scroll-margin-block-start: 1rem; }
 .transcript-chapter h3 { font: 700 1.35rem/1.2 Georgia, serif; margin-block-end: .65rem; }
 .transcript-chapter p + p { margin-block-start: .8rem; }
-.timestamp { display: inline-block; margin-inline-end: .6rem; font-size: .85em; }
+.timestamp { margin-inline-end: .55rem; font-size: .85em; }
 .press-list { display: grid; gap: .9rem; max-inline-size: 55rem; }
 .press-list a { display: block; border-block-start: 1px solid var(--line); padding: 1rem 0 .5rem; color: var(--ink); text-decoration: none; }
 .press-list h2 { margin-block: .35rem; font: 700 1.5rem/1.2 Georgia, serif; }
