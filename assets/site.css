@@ -44,7 +44,7 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 
 .section { padding-block: clamp(2.3rem, 6vw, 5rem); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.5rem; border-block-end: 1px solid var(--line); padding-block-end: 1rem; }
-.section-head h2, .notes h2 { font: 700 clamp(1.85rem, 4vw, 3rem)/1.1 Georgia, serif; letter-spacing: -.035em; }
+.section-head h2 { font: 700 clamp(1.85rem, 4vw, 3rem)/1.1 Georgia, serif; letter-spacing: -.035em; }
 .section-head a, .text-link { font-weight: 700; }
 .episode-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.35rem; list-style: none; margin: 1.35rem 0 0; padding: 0; }
 .episode-list img { inline-size: 100%; aspect-ratio: 1; object-fit: cover; background: var(--mint); }
@@ -60,9 +60,6 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 .episode-copy > p:not(.eyebrow) { color: var(--muted); max-inline-size: 46ch; font-size: 1.08rem; }
 .listen { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-block-start: 1.2rem; }
 .listen .text-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
-.notes { max-inline-size: 42rem; border-block-start: 1px solid var(--line); }
-.notes p { margin-block-start: 1rem; }
-.notes a { font-weight: 700; }
 
 .site-footer { background: var(--mint); border-block-start: 1px solid var(--line); }
 .footer-inner { padding-block: .7rem; color: var(--muted); font-size: .92rem; }
@@ -83,4 +80,38 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
   .episode-grid .feature-art { justify-self: start; max-inline-size: 24rem; }
   .episode-grid .feature-art { grid-row: auto; }
   .episode-list { gap: 1.5rem 1rem; }
+}
+
+.starter-list, .press-list, .tag-list { list-style: none; margin: 0; padding: 0; }
+.starter-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block-start: 1.1rem; }
+.starter-list a { display: block; block-size: 100%; border: 1px solid var(--line); padding: 1rem; color: var(--ink); text-decoration: none; }
+.starter-list h3 { margin-block: .3rem; font: 700 1.35rem/1.14 Georgia, serif; }
+.starter-list a:hover h3 { color: var(--green); text-decoration: underline; }
+.starter-list p:not(.eyebrow), .press-list p:not(.eyebrow) { font-size: .94rem; color: var(--muted); }
+.section + .section { padding-block-start: 0; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1rem; }
+.tag-list li { border-radius: 1rem; padding: .18rem .65rem; background: var(--mint); color: var(--green); font-size: .84rem; font-weight: 700; }
+.episode-sections { margin-block-start: 1.5rem; border-block: 1px solid var(--line); }
+.episode-sections nav { gap: 0 1rem; }
+.episode-details { display: grid; gap: 1.7rem; max-inline-size: 46rem; padding-block: 2rem 3.5rem; }
+.episode-details h2 { font: 700 clamp(1.65rem, 4vw, 2.5rem)/1.1 Georgia, serif; letter-spacing: -.035em; margin-block-end: .65rem; }
+.episode-details li + li { margin-block-start: .45rem; }
+.takeaways { margin: 0; padding-inline-start: 1.2rem; }
+.chapter-list { list-style: none; padding: 0; margin: .75rem 0 0; }
+.chapter-list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .35rem; padding-block: .45rem; border-block-end: 1px solid var(--line); }
+.chapter-list time, .timestamp { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 700; }
+.transcript-intro { color: var(--muted); margin-block-end: 1.1rem; }
+.transcript-chapter { padding-block: 1rem; border-block-start: 1px solid var(--line); scroll-margin-block-start: 1rem; }
+.transcript-chapter h3 { font: 700 1.35rem/1.2 Georgia, serif; margin-block-end: .65rem; }
+.transcript-chapter p + p { margin-block-start: .8rem; }
+.timestamp { display: inline-block; margin-inline-end: .6rem; font-size: .85em; }
+.press-list { display: grid; gap: .9rem; max-inline-size: 55rem; }
+.press-list a { display: block; border-block-start: 1px solid var(--line); padding: 1rem 0 .5rem; color: var(--ink); text-decoration: none; }
+.press-list h2 { margin-block: .35rem; font: 700 1.5rem/1.2 Georgia, serif; }
+.press-list a:hover h2 { color: var(--green); text-decoration: underline; }
+.press-list .eyebrow { margin: 0; }
+.press-list .arrow { color: var(--green); font-family: system-ui, sans-serif; font-size: .8em; }
+
+@media (max-width: 38rem) {
+  .starter-list { grid-template-columns: 1fr; gap: .7rem; }
 }
