@@ -1,8 +1,8 @@
 # Samira Stalks preview
 
-This GitHub Pages preview includes the Podcasts homepage, the Pixar, Monzo, Exit West, and Shine episode pages, and the podcast press page. The full archive and the remaining episode cards lead to the existing site.
+This GitHub Pages preview includes the Podcasts homepage, an archive of all 36 episodes, and the podcast press page.
 
-The episode pages use recordings identified by both the Samira Stalks WordPress and Libsyn feeds. Each includes a summary, takeaways, topic tags, timestamped chapters, and a lightly edited automatic transcript. Chapter and transcript timestamps seek the inline player. Chapter titles jump to the transcript.
+The episode pages use recordings matched to the Samira Stalks WordPress and Libsyn feeds and Apple Podcasts. Each includes a summary, takeaways, topic tags, timestamped chapters, and an automatic transcript. Chapter and transcript timestamps seek the inline player. Chapter titles jump to the transcript.
 
 The site uses HTML, a shared stylesheet, WebP artwork, and a small PNG favicon. Local links are relative so the site works under its GitHub Pages repository path. The preview deliberately uses a noindex directive.
 

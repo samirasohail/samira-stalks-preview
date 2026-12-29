@@ -130,3 +130,7 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
   .starter-list { grid-template-columns: 1fr; gap: .7rem; }
   .latest-episode { grid-template-columns: 1fr; }
 }
+
+.archive-list { margin-block: 0 clamp(2.3rem, 6vw, 5rem); }
+.archive-list h2 { margin-block-start: .2rem; font-size: 1rem; line-height: 1.35; }
+.archive-list a:hover h2 { text-decoration: underline; text-underline-offset: .22em; }
