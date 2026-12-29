@@ -105,6 +105,7 @@ nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: .13em;
 .chapter-list li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .35rem; padding-block: .45rem; border-block-end: 1px solid var(--line); }
 .chapter-list time, .timestamp { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 700; }
 .transcript-intro { color: var(--muted); margin-block-end: 1.1rem; }
+#transcript { scroll-margin-block-start: 1rem; }
 .transcript-chapter { padding-block: 1rem; border-block-start: 1px solid var(--line); scroll-margin-block-start: 1rem; }
 .transcript-chapter h3 { font: 700 1.35rem/1.2 Georgia, serif; margin-block-end: .65rem; }
 .transcript-chapter p + p { margin-block-start: .8rem; }

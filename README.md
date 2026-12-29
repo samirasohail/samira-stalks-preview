@@ -1,9 +1,9 @@
 # Samira Stalks preview
 
-This GitHub Pages preview includes the Podcasts homepage, episode 36, and the podcast press page. The other episode cards, archive, blog, and about links lead to the existing site.
+This GitHub Pages preview includes the Podcasts homepage, the Pixar and Shine episode pages, and the podcast press page. Other episode cards, the full archive, blog, and about links lead to the existing site.
 
-Episode 36 uses the recording identified by both the Samira Stalks WordPress and Libsyn feeds. The episode page has links to the matching Spotify and Apple Podcasts listings, plus a lightly edited, automatically generated transcript and timestamped chapters. The preview does not bundle or preload audio.
+The two episode pages use recordings identified by both the Samira Stalks WordPress and Libsyn feeds. Each includes a summary, takeaways, topic tags, timestamped chapters, and a lightly edited automatic transcript. Audio playback opens the podcast listing or the publisher’s hosted recording.
 
-The site uses HTML, a shared stylesheet, and WebP artwork. Local links are relative so the site works under its GitHub Pages repository path. The preview deliberately uses a noindex directive. The live site, podcast feed, and DNS are managed separately.
+The site uses HTML, a shared stylesheet, WebP artwork, and a small PNG favicon. Local links are relative so the site works under its GitHub Pages repository path. The preview deliberately uses a noindex directive.
 
 To review locally, run `python3 -m http.server 8000` from this directory and open `http://localhost:8000/`.
