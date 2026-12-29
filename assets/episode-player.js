@@ -13,11 +13,11 @@ document.querySelector('.episode-with-player').addEventListener('click', (event)
   player.currentTime = Number(timestamp.dataset.audioTime);
   player.play().catch((error) => {
     if (error.name !== 'AbortError') {
-      status.textContent = 'Playback couldn’t start. Try the player’s play button or the Listen in your browser link.';
+      status.textContent = 'Playback couldn’t start. Try the play button or a listening link above.';
     }
   });
 });
 
 player.addEventListener('error', () => {
-  status.textContent = 'The audio couldn’t load. Try the Listen in your browser link.';
+  status.textContent = 'The audio couldn’t load. Try a listening link above.';
 });

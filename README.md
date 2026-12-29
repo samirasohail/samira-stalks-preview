@@ -2,7 +2,7 @@
 
 This GitHub Pages preview includes the Podcasts homepage, the Pixar and Shine episode pages, and the podcast press page. Other episode cards, the full archive, blog, and about links lead to the existing site.
 
-The two episode pages use recordings identified by both the Samira Stalks WordPress and Libsyn feeds. Each includes a summary, takeaways, topic tags, timestamped chapters, and a lightly edited automatic transcript. Audio playback opens the podcast listing or the publisher’s hosted recording.
+The two episode pages use recordings identified by both the Samira Stalks WordPress and Libsyn feeds. Each includes a summary, takeaways, topic tags, timestamped chapters, and a lightly edited automatic transcript. Chapter and transcript timestamps seek the inline player. Chapter titles jump to the transcript.
 
 The site uses HTML, a shared stylesheet, WebP artwork, and a small PNG favicon. Local links are relative so the site works under its GitHub Pages repository path. The preview deliberately uses a noindex directive.
 
